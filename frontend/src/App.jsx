@@ -82,12 +82,12 @@ function App() {
     <div className="min-h-screen font-sans">
       {/* Header */}
       <header className="border-b border-darkBorder bg-darkBg sticky top-0 z-10 shadow-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-3 sm:py-0 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg shadow-primary/20">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg shadow-primary/20 shrink-0">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
-            <h1 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
+            <h1 className="text-lg sm:text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400 whitespace-nowrap">
               Text-to-SQL
             </h1>
           </div>
@@ -145,7 +145,7 @@ function App() {
           </div>
 
           {/* Sidebar */}
-          <div className="lg:col-span-1">
+          <div className="lg:col-span-1 order-first lg:order-last">
             <QueryHistory 
               history={history} 
               onSelectQuery={(text, useLlm) => handleRunQuery(text, useLlm)} 
@@ -153,15 +153,17 @@ function App() {
             />
           </div>
         </div>
-        <div className="fixed bottom-6 right-6 z-50">
-          <a
-            href="https://text-to-sql-ou77.onrender.com/docs"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 bg-gray-800 hover:bg-indigo-600 text-gray-300 hover:text-white text-xs px-3 py-1.5 rounded-full shadow-lg transition-all border border-gray-700 opacity-70 hover:opacity-100"
-          >
-            📊 API Docs
-          </a>
+        <div className="fixed bottom-6 right-6 z-50 pointer-events-none">
+          <div className="pointer-events-auto">
+            <a
+              href="https://text-to-sql-ou77.onrender.com/docs"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 bg-gray-800 hover:bg-indigo-600 text-gray-300 hover:text-white text-xs px-3 py-1.5 rounded-full shadow-lg transition-all border border-gray-700 opacity-70 hover:opacity-100"
+            >
+              📊 API Docs
+            </a>
+          </div>
         </div>
       </main>
       <SQLChatbot />

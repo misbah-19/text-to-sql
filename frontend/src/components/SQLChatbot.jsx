@@ -124,16 +124,18 @@ const SQLChatbot = () => {
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className={`fixed bottom-6 left-6 w-14 h-14 bg-indigo-600 hover:bg-indigo-500 rounded-full flex items-center justify-center shadow-lg transition-all z-50 transform active:scale-95 ${isOpen ? 'scale-0' : 'scale-100 hover:scale-110'}`}
+        className={`fixed bottom-6 left-6 w-16 h-16 sm:w-14 sm:h-14 bg-indigo-600 hover:bg-indigo-500 rounded-full flex items-center justify-center shadow-lg transition-all z-50 transform active:scale-95 ${isOpen ? 'scale-0' : 'scale-100 hover:scale-110'}`}
         aria-label="Open SQL Tutor Chat"
       >
-        <MessageSquare className="text-white" size={24} />
+        <MessageSquare className="text-white" size={isMaximized ? 28 : 24} />
       </button>
 
       {isOpen && (
         <div 
-          className={`fixed bottom-6 left-6 bg-gray-900 border border-gray-700 rounded-2xl shadow-2xl flex flex-col z-50 overflow-hidden text-sm font-sans transition-all duration-300 ease-in-out ${
-            isMaximized ? 'w-[600px] h-[520px]' : 'w-[320px] h-[420px]'
+          className={`fixed bottom-4 left-4 right-4 sm:right-auto sm:bottom-6 sm:left-6 bg-gray-900 border border-gray-700 rounded-2xl shadow-2xl flex flex-col z-50 overflow-hidden font-sans transition-all duration-300 ease-in-out ${
+            isMaximized 
+              ? 'w-[calc(100vw-32px)] h-[85vh] sm:w-[600px] sm:h-[520px]' 
+              : 'w-[calc(100vw-32px)] h-[70vh] sm:w-[320px] sm:h-[420px]'
           }`}
         >
           {/* Header */}
@@ -205,12 +207,12 @@ const SQLChatbot = () => {
 
                 {messages.map((msg, i) => (
                   <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'} animate-in slide-in-from-bottom-2 duration-300`}>
-                    <div className={`p-3 rounded-2xl max-w-[90%] break-words shadow-sm ${
+                    <div className={`p-3 rounded-2xl max-w-[85%] sm:max-w-[90%] break-words shadow-sm ${
                       msg.role === 'user' 
                         ? 'bg-indigo-600 text-white rounded-tr-none' 
                         : 'bg-gray-800 text-gray-200 border border-gray-700 rounded-tl-none'
                     }`}>
-                      <div className="text-sm whitespace-pre-wrap">{renderContent(msg.content)}</div>
+                      <div className="text-base sm:text-sm whitespace-pre-wrap">{renderContent(msg.content)}</div>
                     </div>
                   </div>
                 ))}
@@ -258,21 +260,21 @@ const SQLChatbot = () => {
 
           {/* Input Area */}
           {activeTab === 'chat' && (
-            <div className="p-3 bg-gray-800 border-t border-gray-700 flex gap-2">
+            <div className="p-3 sm:p-4 bg-gray-800 border-t border-gray-700 flex gap-2">
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleSend(input)}
                 placeholder="Ask a question..."
-                className="flex-1 bg-gray-900 text-white placeholder-gray-500 rounded-xl px-4 py-2 outline-none focus:ring-2 focus:ring-indigo-500/50 border border-gray-700 transition-all"
+                className="flex-1 bg-gray-900 text-white placeholder-gray-500 rounded-xl px-4 py-3 sm:py-2 outline-none focus:ring-2 focus:ring-indigo-500/50 border border-gray-700 transition-all text-base sm:text-sm"
               />
               <button
                 onClick={() => handleSend(input)}
                 disabled={!input.trim() || isLoading}
-                className="bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:hover:bg-indigo-600 text-white p-2.5 rounded-xl transition-all flex items-center justify-center shrink-0 shadow-lg shadow-indigo-900/20 active:scale-95"
+                className="bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:hover:bg-indigo-600 text-white p-3 sm:p-2.5 rounded-xl transition-all flex items-center justify-center shrink-0 shadow-lg shadow-indigo-900/20 active:scale-95"
               >
-                <Send size={18} />
+                <Send size={20} />
               </button>
             </div>
           )}

@@ -36,16 +36,16 @@ const ResultsTable = ({ columns, rows, rowCount }) => {
           <Table className="w-4 h-4 mr-2 text-primary" />
           Query Results
         </h3>
-        <div className="flex items-center space-x-3">
-          <span className="text-xs px-2.5 py-1 rounded-full bg-darkBg text-gray-400 border border-darkBorder">
-            {rowCount} row{rowCount !== 1 ? 's' : ''} returned
+        <div className="flex items-center space-x-2 sm:space-x-3 mt-2 sm:mt-0">
+          <span className="text-[10px] sm:text-xs px-2 sm:px-2.5 py-1 rounded-full bg-darkBg text-gray-400 border border-darkBorder whitespace-nowrap">
+            {rowCount} row{rowCount !== 1 ? 's' : ''}
           </span>
           <button 
             onClick={handleExportCSV}
-            className="flex items-center text-xs px-3 py-1.5 rounded-lg bg-darkBg hover:bg-darkBorder border border-darkBorder text-gray-300 transition-colors"
+            className="flex items-center text-[10px] sm:text-xs px-2 sm:px-3 py-1.5 rounded-lg bg-darkBg hover:bg-darkBorder border border-darkBorder text-gray-300 transition-colors whitespace-nowrap"
           >
-            <Download className="w-3.5 h-3.5 mr-1.5" />
-            Export CSV
+            <Download className="w-3 h-3 sm:w-3.5 sm:h-3.5 mr-1 sm:mr-1.5" />
+            Export
           </button>
         </div>
       </div>
@@ -53,10 +53,10 @@ const ResultsTable = ({ columns, rows, rowCount }) => {
       <div className="overflow-x-auto scrollbar-thin max-h-[500px]">
         {rows.length > 0 ? (
           <table className="w-full text-sm text-left">
-            <thead className="text-xs text-gray-400 uppercase bg-darkBg sticky top-0 border-b border-darkBorder shadow-sm">
+            <thead className="text-[10px] sm:text-xs text-gray-400 uppercase bg-darkBg sticky top-0 border-b border-darkBorder shadow-sm">
               <tr>
                 {columns.map((col, index) => (
-                  <th key={index} scope="col" className="px-6 py-3 font-medium tracking-wider">
+                  <th key={index} scope="col" className="px-4 sm:px-6 py-3 font-medium tracking-wider">
                     {col}
                   </th>
                 ))}
@@ -66,7 +66,7 @@ const ResultsTable = ({ columns, rows, rowCount }) => {
               {rows.map((row, rowIndex) => (
                 <tr key={rowIndex} className="hover:bg-darkBg/50 transition-colors">
                   {row.map((cell, cellIndex) => (
-                    <td key={cellIndex} className="px-6 py-4 whitespace-nowrap text-gray-300">
+                    <td key={cellIndex} className="px-4 sm:px-6 py-3 sm:py-4 whitespace-nowrap text-gray-300 text-[11px] sm:text-sm">
                       {cell !== null ? String(cell) : <span className="text-gray-600 italic">NULL</span>}
                     </td>
                   ))}

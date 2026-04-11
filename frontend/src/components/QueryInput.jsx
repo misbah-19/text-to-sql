@@ -27,39 +27,31 @@ const QueryInput = ({ onRunQuery, isLoading }) => {
   return (
     <div className="bg-darkPanel border border-darkBorder rounded-xl p-6 shadow-xl relative">
       <form onSubmit={handleSubmit}>
-        <div className="mb-4">
-            <div className="flex justify-between items-center mb-2">
-              <label className="text-sm font-medium text-gray-400">Natural Language Query</label>
-              
-              <div className="relative">
-                <button 
-                  type="button" 
-                  onClick={() => setIsOpen(!isOpen)}
-                  className="text-xs text-primaryHover hover:text-primary transition-colors"
-                >
-                  Load Sample
-                </button>
-                {isOpen && (
-                  <div className="absolute right-0 mt-2 w-56 bg-darkPanel border border-darkBorder rounded-lg shadow-2xl z-10 py-1">
-                    {SAMPLE_QUERIES.map((q, i) => (
-                      <button
-                        key={i}
-                        type="button"
-                        className="w-full text-left px-4 py-2 text-sm text-gray-300 hover:bg-darkBg hover:text-white transition-colors"
-                        onClick={() => insertSample(q)}
-                      >
-                        {q}
-                      </button>
-                    ))}
-                  </div>
-                )}
+        <div className="mb-6">
+            <div className="flex flex-col mb-4">
+              <label className="text-sm font-medium text-gray-400 mb-3 flex items-center">
+                <Zap className="w-3.5 h-3.5 mr-1.5 text-primary" />
+                Quick Samples
+              </label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                {SAMPLE_QUERIES.map((q, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    className="text-left px-3 py-2 text-xs text-gray-300 bg-darkBg border border-darkBorder rounded-lg hover:border-primary/50 hover:bg-darkPanel/50 transition-all"
+                    onClick={() => insertSample(q)}
+                  >
+                    {q}
+                  </button>
+                ))}
               </div>
             </div>
             
+            <label className="text-sm font-medium text-gray-400 mb-2 block">Natural Language Query</label>
             <textarea
               value={text}
               onChange={(e) => setText(e.target.value)}
-              className="w-full bg-darkBg border border-darkBorder rounded-lg p-4 text-gray-200 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-none h-28 scrollbar-thin"
+              className="w-full bg-darkBg border border-darkBorder rounded-lg p-4 text-gray-200 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-none h-32 sm:h-28 scrollbar-thin text-base sm:text-sm"
               placeholder="e.g., Show me all active orders from the past month..."
               disabled={isLoading}
             />
@@ -90,10 +82,10 @@ const QueryInput = ({ onRunQuery, isLoading }) => {
           <button
             type="submit"
             disabled={isLoading || !text.trim()}
-            className={`flex items-center px-6 py-2.5 rounded-lg font-medium transition-all ${
+            className={`w-full sm:w-auto flex items-center justify-center px-8 py-3 sm:py-2.5 rounded-lg font-medium transition-all ${
               isLoading || !text.trim()
                 ? 'bg-gray-700 text-gray-400 cursor-not-allowed'
-                : 'bg-primary hover:bg-primaryHover text-white shadow-lg shadow-indigo-500/30'
+                : 'bg-primary hover:bg-primaryHover text-white shadow-lg shadow-indigo-500/30 active:scale-95'
             }`}
           >
             {isLoading ? (
