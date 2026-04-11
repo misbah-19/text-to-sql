@@ -66,7 +66,7 @@ const SQLChatbot = () => {
         history: currentHistory.map(m => ({ role: m.role, content: m.content }))
       };
       
-      const API_URL = 'http://localhost:8000/api/chat';
+      const API_URL = 'https://text-to-sql-ou77.onrender.com/api/chat';
       const res = await axios.post(API_URL, payload);
       
       const botMessage = { role: "assistant", content: res.data.reply };
