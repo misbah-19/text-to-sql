@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'https://text-to-sql-ou77.onrender.com/api',
+  baseURL: 'https://text-to-sql-ou77.onrender.com/api',
 });
 
 export const runQuery = async (text, useLlm) => {
