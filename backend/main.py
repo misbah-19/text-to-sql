@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from database import engine, Base
-from routers import query
+from routers import query, chat
 import os
 
 app = FastAPI(title="Text-to-SQL API")
@@ -22,6 +22,7 @@ app.add_middleware(
 )
 
 app.include_router(query.router, prefix="/api", tags=["query"])
+app.include_router(chat.router, prefix="/api", tags=["Chat"])
 
 @app.get("/")
 def read_root():

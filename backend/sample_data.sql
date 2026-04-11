@@ -1,157 +1,212 @@
-CREATE TABLE IF NOT EXISTS customers (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name VARCHAR,
-    email VARCHAR UNIQUE,
-    country VARCHAR
-);
+CREATE TABLE IF NOT EXISTS customers (id INTEGER PRIMARY KEY AUTOINCREMENT, name VARCHAR, email VARCHAR UNIQUE, city VARCHAR, country VARCHAR);
+CREATE TABLE IF NOT EXISTS products (id INTEGER PRIMARY KEY AUTOINCREMENT, name VARCHAR, category VARCHAR, price FLOAT, stock INTEGER);
+CREATE TABLE IF NOT EXISTS orders (id INTEGER PRIMARY KEY AUTOINCREMENT, customer_id INTEGER, product_id INTEGER, quantity INTEGER, total_amount FLOAT, order_date DATETIME DEFAULT CURRENT_TIMESTAMP, status VARCHAR, FOREIGN KEY(customer_id) REFERENCES customers(id), FOREIGN KEY(product_id) REFERENCES products(id));
+CREATE TABLE IF NOT EXISTS employees (id INTEGER PRIMARY KEY AUTOINCREMENT, name VARCHAR, department VARCHAR, salary FLOAT, hire_date DATETIME DEFAULT CURRENT_TIMESTAMP);
 
-CREATE TABLE IF NOT EXISTS products (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name VARCHAR,
-    category VARCHAR,
-    price FLOAT,
-    stock INTEGER
-);
+-- Customers
+INSERT INTO customers (name, email, city, country) VALUES ('Alex Smith', 'alex.smith1@example.com', 'Metropolis', 'Singapore');
+INSERT INTO customers (name, email, city, country) VALUES ('Jordan Johnson', 'jordan.johnson2@example.com', 'Valley Grove', 'France');
+INSERT INTO customers (name, email, city, country) VALUES ('Taylor Williams', 'taylor.williams3@example.com', 'Bay Area', 'France');
+INSERT INTO customers (name, email, city, country) VALUES ('Casey Brown', 'casey.brown4@example.com', 'Port Town', 'Germany');
+INSERT INTO customers (name, email, city, country) VALUES ('Morgan Jones', 'morgan.jones5@example.com', 'Metropolis', 'Germany');
+INSERT INTO customers (name, email, city, country) VALUES ('Riley Garcia', 'riley.garcia6@example.com', 'Port Town', 'Australia');
+INSERT INTO customers (name, email, city, country) VALUES ('Cameron Miller', 'cameron.miller7@example.com', 'Valley Grove', 'Brazil');
+INSERT INTO customers (name, email, city, country) VALUES ('Avery Davis', 'avery.davis8@example.com', 'Capital City', 'India');
+INSERT INTO customers (name, email, city, country) VALUES ('Peyton Rodriguez', 'peyton.rodriguez9@example.com', 'Metropolis', 'UK');
+INSERT INTO customers (name, email, city, country) VALUES ('Skyler Martinez', 'skyler.martinez10@example.com', 'Port Town', 'India');
+INSERT INTO customers (name, email, city, country) VALUES ('Dakota Hernandez', 'dakota.hernandez11@example.com', 'Highlands', 'Brazil');
+INSERT INTO customers (name, email, city, country) VALUES ('Reese Lopez', 'reese.lopez12@example.com', 'Metropolis', 'India');
+INSERT INTO customers (name, email, city, country) VALUES ('Rowan Gonzalez', 'rowan.gonzalez13@example.com', 'Capital City', 'France');
+INSERT INTO customers (name, email, city, country) VALUES ('Hayden Wilson', 'hayden.wilson14@example.com', 'Central City', 'France');
+INSERT INTO customers (name, email, city, country) VALUES ('Emerson Anderson', 'emerson.anderson15@example.com', 'Metropolis', 'Australia');
+INSERT INTO customers (name, email, city, country) VALUES ('Finn Thomas', 'finn.thomas16@example.com', 'Central City', 'UAE');
+INSERT INTO customers (name, email, city, country) VALUES ('Quinn Taylor', 'quinn.taylor17@example.com', 'Capital City', 'UK');
+INSERT INTO customers (name, email, city, country) VALUES ('Blake Moore', 'blake.moore18@example.com', 'Capital City', 'Japan');
+INSERT INTO customers (name, email, city, country) VALUES ('Rory Jackson', 'rory.jackson19@example.com', 'Valley Grove', 'Japan');
+INSERT INTO customers (name, email, city, country) VALUES ('Ellis Martin', 'ellis.martin20@example.com', 'Bay Area', 'Canada');
+INSERT INTO customers (name, email, city, country) VALUES ('Harley Lee', 'harley.lee21@example.com', 'Capital City', 'Brazil');
+INSERT INTO customers (name, email, city, country) VALUES ('Eden Perez', 'eden.perez22@example.com', 'Valley Grove', 'Brazil');
+INSERT INTO customers (name, email, city, country) VALUES ('Sage Thompson', 'sage.thompson23@example.com', 'Central City', 'UK');
+INSERT INTO customers (name, email, city, country) VALUES ('River White', 'river.white24@example.com', 'Port Town', 'Singapore');
+INSERT INTO customers (name, email, city, country) VALUES ('Charlie Harris', 'charlie.harris25@example.com', 'Metropolis', 'UAE');
+INSERT INTO customers (name, email, city, country) VALUES ('Sam Sanchez', 'sam.sanchez26@example.com', 'Highlands', 'Brazil');
+INSERT INTO customers (name, email, city, country) VALUES ('Drew Clark', 'drew.clark27@example.com', 'Metropolis', 'Germany');
+INSERT INTO customers (name, email, city, country) VALUES ('Frankie Ramirez', 'frankie.ramirez28@example.com', 'Bay Area', 'Japan');
+INSERT INTO customers (name, email, city, country) VALUES ('Jesse Lewis', 'jesse.lewis29@example.com', 'Bay Area', 'UAE');
+INSERT INTO customers (name, email, city, country) VALUES ('Jamie Robinson', 'jamie.robinson30@example.com', 'Central City', 'Germany');
+INSERT INTO customers (name, email, city, country) VALUES ('Devin Walker', 'devin.walker31@example.com', 'Valley Grove', 'India');
+INSERT INTO customers (name, email, city, country) VALUES ('Ariel Young', 'ariel.young32@example.com', 'Central City', 'UK');
+INSERT INTO customers (name, email, city, country) VALUES ('Noel Allen', 'noel.allen33@example.com', 'Metropolis', 'USA');
+INSERT INTO customers (name, email, city, country) VALUES ('Robin King', 'robin.king34@example.com', 'Valley Grove', 'France');
+INSERT INTO customers (name, email, city, country) VALUES ('Shawn Wright', 'shawn.wright35@example.com', 'Highlands', 'UAE');
+INSERT INTO customers (name, email, city, country) VALUES ('Logan Scott', 'logan.scott36@example.com', 'Valley Grove', 'Canada');
+INSERT INTO customers (name, email, city, country) VALUES ('Parker Torres', 'parker.torres37@example.com', 'Metropolis', 'Singapore');
+INSERT INTO customers (name, email, city, country) VALUES ('Kendall Nguyen', 'kendall.nguyen38@example.com', 'Central City', 'India');
+INSERT INTO customers (name, email, city, country) VALUES ('Dallas Hill', 'dallas.hill39@example.com', 'Metropolis', 'India');
+INSERT INTO customers (name, email, city, country) VALUES ('Hunter Flores', 'hunter.flores40@example.com', 'Capital City', 'France');
+INSERT INTO customers (name, email, city, country) VALUES ('Tanner Green', 'tanner.green41@example.com', 'Central City', 'Brazil');
+INSERT INTO customers (name, email, city, country) VALUES ('Jody Adams', 'jody.adams42@example.com', 'Valley Grove', 'India');
+INSERT INTO customers (name, email, city, country) VALUES ('Sydney Nelson', 'sydney.nelson43@example.com', 'Highlands', 'Singapore');
+INSERT INTO customers (name, email, city, country) VALUES ('Corey Baker', 'corey.baker44@example.com', 'Valley Grove', 'France');
+INSERT INTO customers (name, email, city, country) VALUES ('Alexis Hall', 'alexis.hall45@example.com', 'Central City', 'UAE');
+INSERT INTO customers (name, email, city, country) VALUES ('Dylan Rivera', 'dylan.rivera46@example.com', 'Valley Grove', 'Australia');
+INSERT INTO customers (name, email, city, country) VALUES ('Spencer Campbell', 'spencer.campbell47@example.com', 'Capital City', 'UK');
+INSERT INTO customers (name, email, city, country) VALUES ('Micah Mitchell', 'micah.mitchell48@example.com', 'Capital City', 'UAE');
+INSERT INTO customers (name, email, city, country) VALUES ('Tristan Carter', 'tristan.carter49@example.com', 'Metropolis', 'Japan');
+INSERT INTO customers (name, email, city, country) VALUES ('Jayden Roberts', 'jayden.roberts50@example.com', 'Capital City', 'USA');
 
-CREATE TABLE IF NOT EXISTS orders (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    customer_id INTEGER,
-    product_id INTEGER,
-    quantity INTEGER,
-    total_amount FLOAT,
-    order_date DATETIME DEFAULT CURRENT_TIMESTAMP,
-    status VARCHAR,
-    FOREIGN KEY(customer_id) REFERENCES customers(id),
-    FOREIGN KEY(product_id) REFERENCES products(id)
-);
+-- Products
+INSERT INTO products (name, category, price, stock) VALUES ('Electronics Item Max 1', 'Electronics', 2317.36, 233);
+INSERT INTO products (name, category, price, stock) VALUES ('Clothing Item Lite 2', 'Clothing', 1969.8, 254);
+INSERT INTO products (name, category, price, stock) VALUES ('Electronics Item Ultra 3', 'Electronics', 67.23, 435);
+INSERT INTO products (name, category, price, stock) VALUES ('Furniture Item Essential 4', 'Furniture', 2020.12, 76);
+INSERT INTO products (name, category, price, stock) VALUES ('Food Item Premium 5', 'Food', 771.94, 133);
+INSERT INTO products (name, category, price, stock) VALUES ('Sports Item Basic 6', 'Sports', 2471.3, 195);
+INSERT INTO products (name, category, price, stock) VALUES ('Clothing Item Advanced 7', 'Clothing', 2332.68, 450);
+INSERT INTO products (name, category, price, stock) VALUES ('Food Item Pro 8', 'Food', 2215.4, 258);
+INSERT INTO products (name, category, price, stock) VALUES ('Accessories Item Max 9', 'Accessories', 140.66, 159);
+INSERT INTO products (name, category, price, stock) VALUES ('Furniture Item Lite 10', 'Furniture', 2281.17, 135);
+INSERT INTO products (name, category, price, stock) VALUES ('Clothing Item Ultra 11', 'Clothing', 62.98, 226);
+INSERT INTO products (name, category, price, stock) VALUES ('Sports Item Essential 12', 'Sports', 2276.67, 420);
+INSERT INTO products (name, category, price, stock) VALUES ('Food Item Premium 13', 'Food', 384.81, 151);
+INSERT INTO products (name, category, price, stock) VALUES ('Sports Item Basic 14', 'Sports', 1136.0, 491);
+INSERT INTO products (name, category, price, stock) VALUES ('Sports Item Advanced 15', 'Sports', 569.47, 235);
+INSERT INTO products (name, category, price, stock) VALUES ('Stationery Item Pro 16', 'Stationery', 2301.52, 142);
+INSERT INTO products (name, category, price, stock) VALUES ('Stationery Item Max 17', 'Stationery', 1439.76, 124);
+INSERT INTO products (name, category, price, stock) VALUES ('Accessories Item Lite 18', 'Accessories', 2251.32, 332);
+INSERT INTO products (name, category, price, stock) VALUES ('Furniture Item Ultra 19', 'Furniture', 40.48, 173);
+INSERT INTO products (name, category, price, stock) VALUES ('Accessories Item Essential 20', 'Accessories', 2301.14, 484);
+INSERT INTO products (name, category, price, stock) VALUES ('Electronics Item Premium 21', 'Electronics', 2409.01, 354);
+INSERT INTO products (name, category, price, stock) VALUES ('Stationery Item Basic 22', 'Stationery', 722.34, 292);
+INSERT INTO products (name, category, price, stock) VALUES ('Accessories Item Advanced 23', 'Accessories', 609.57, 329);
+INSERT INTO products (name, category, price, stock) VALUES ('Accessories Item Pro 24', 'Accessories', 25.34, 34);
+INSERT INTO products (name, category, price, stock) VALUES ('Accessories Item Max 25', 'Accessories', 1378.91, 166);
+INSERT INTO products (name, category, price, stock) VALUES ('Furniture Item Lite 26', 'Furniture', 2136.07, 263);
+INSERT INTO products (name, category, price, stock) VALUES ('Stationery Item Ultra 27', 'Stationery', 1570.76, 197);
+INSERT INTO products (name, category, price, stock) VALUES ('Accessories Item Essential 28', 'Accessories', 224.72, 224);
+INSERT INTO products (name, category, price, stock) VALUES ('Food Item Premium 29', 'Food', 1712.09, 311);
+INSERT INTO products (name, category, price, stock) VALUES ('Electronics Item Basic 30', 'Electronics', 1963.12, 301);
 
-CREATE TABLE IF NOT EXISTS employees (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name VARCHAR,
-    department VARCHAR,
-    salary FLOAT,
-    hire_date DATETIME DEFAULT CURRENT_TIMESTAMP
-);
+-- Employees
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Jayden Brown', 'Operations', 49440.57, '2025-09-13 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Tristan Miller', 'HR', 110306.94, '2020-02-03 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Micah Martinez', 'HR', 152144.07, '2020-10-17 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Spencer Gonzalez', 'Operations', 128956.48, '2025-09-04 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Dylan Thomas', 'Sales', 79886.38, '2024-07-05 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Alexis Jackson', 'HR', 60865.72, '2020-09-19 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Corey Perez', 'Engineering', 78209.31, '2023-01-03 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Sydney Harris', 'Finance', 105186.54, '2023-01-09 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Jody Ramirez', 'HR', 92659.58, '2021-02-17 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Tanner Walker', 'Operations', 136848.41, '2024-04-14 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Hunter King', 'Engineering', 101655.52, '2020-12-13 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Dallas Torres', 'Sales', 126627.25, '2019-03-24 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Kendall Flores', 'Management', 141976.84, '2019-01-05 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Parker Nelson', 'HR', 166860.71, '2021-03-17 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Logan Rivera', 'Management', 46657.29, '2018-11-20 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Shawn Carter', 'Marketing', 62630.28, '2023-07-22 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Robin Johnson', 'Finance', 99971.13, '2022-11-16 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Noel Jones', 'HR', 174400.36, '2018-06-07 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Ariel Davis', 'Finance', 178444.11, '2019-01-17 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Devin Hernandez', 'Operations', 120246.19, '2023-04-06 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Jamie Wilson', 'Sales', 99371.15, '2018-12-22 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Jesse Taylor', 'Engineering', 142789.0, '2021-10-06 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Frankie Martin', 'Management', 78647.31, '2019-12-24 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Drew Thompson', 'Engineering', 106840.6, '2023-07-08 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Sam Sanchez', 'Finance', 164157.67, '2022-11-25 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Charlie Lewis', 'Management', 144897.13, '2021-03-23 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_River Young', 'HR', 107786.34, '2022-12-15 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Sage Wright', 'Finance', 107366.06, '2020-03-01 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Eden Nguyen', 'Management', 176879.18, '2022-02-15 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Harley Green', 'HR', 78014.94, '2021-01-26 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Ellis Baker', 'Marketing', 72726.58, '2025-03-18 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Rory Campbell', 'Operations', 164803.23, '2020-10-09 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Blake Roberts', 'HR', 168146.25, '2025-05-14 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Quinn Williams', 'Marketing', 159926.65, '2021-03-13 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Finn Garcia', 'Management', 135608.61, '2019-08-02 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Emerson Rodriguez', 'Finance', 87409.03, '2020-08-10 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Hayden Lopez', 'Engineering', 49826.98, '2024-02-24 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Rowan Anderson', 'Management', 145014.77, '2021-06-19 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Reese Moore', 'Management', 66269.98, '2019-02-04 09:00:00');
+INSERT INTO employees (name, department, salary, hire_date) VALUES ('Emp_Dakota Lee', 'Operations', 54403.66, '2023-07-09 09:00:00');
 
--- Delete existing data if any
-DELETE FROM orders;
-DELETE FROM employees;
-DELETE FROM products;
-DELETE FROM customers;
-
--- 25 customers
-INSERT INTO customers (name, email, country) VALUES
-('James Smith', 'james.smith@example.com', 'USA'),
-('Mary Johnson', 'mary.j@example.com', 'UK'),
-('Robert Williams', 'rob.williams@example.com', 'Canada'),
-('Patricia Brown', 'pat.brown@example.com', 'Germany'),
-('John Jones', 'jjones@example.com', 'France'),
-('Jennifer Garcia', 'j.garcia@example.com', 'India'),
-('Michael Miller', 'mike.miller@example.com', 'Australia'),
-('Linda Davis', 'ldavis@example.com', 'Singapore'),
-('William Rodriguez', 'wrodriguez@example.com', 'Japan'),
-('Elizabeth Martinez', 'emartinez@example.com', 'Brazil'),
-('David Hernandez', 'davidh@example.com', 'USA'),
-('Barbara Lopez', 'b.lopez@example.com', 'UK'),
-('Richard Gonzalez', 'rgonzalez@example.com', 'Canada'),
-('Susan Wilson', 'swilson@example.com', 'Germany'),
-('Joseph Anderson', 'janderson@example.com', 'France'),
-('Jessica Thomas', 'jthomas@example.com', 'India'),
-('Thomas Taylor', 'ttaylor@example.com', 'Australia'),
-('Sarah Moore', 'smoore@example.com', 'Singapore'),
-('Charles Jackson', 'cjackson@example.com', 'Japan'),
-('Karen Martin', 'kmartin@example.com', 'Brazil'),
-('Christopher Lee', 'clee@example.com', 'USA'),
-('Nancy Perez', 'nperez@example.com', 'UK'),
-('Daniel Thompson', 'dthompson@example.com', 'Canada'),
-('Lisa White', 'lwhite@example.com', 'Germany'),
-('Matthew Harris', 'mharris@example.com', 'France');
-
--- 20 products
-INSERT INTO products (name, category, price, stock) VALUES
-('MacBook Pro M3', 'Electronics', 1999.99, 45),
-('Dell XPS 15', 'Electronics', 1499.99, 30),
-('Sony WH-1000XM5', 'Electronics', 348.00, 100),
-('Ergonomic Office Chair', 'Furniture', 299.50, 60),
-('Standing Desk Matrix', 'Furniture', 450.00, 25),
-('Moleskine Classic Notebook', 'Stationery', 19.99, 200),
-('Parker IM Fountain Pen', 'Stationery', 45.00, 50),
-('Logitech MX Master 3S', 'Accessories', 99.99, 150),
-('USB-C 10 in 1 Hub', 'Accessories', 55.00, 300),
-('Mechanical Keyboard Keychron', 'Accessories', 110.00, 80),
-('Unisex Cotton T-Shirt', 'Clothing', 15.00, 500),
-('Premium Denim Jeans', 'Clothing', 85.00, 120),
-('Winter Puffer Jacket', 'Clothing', 150.00, 40),
-('Running Sneakers Pro', 'Clothing', 120.00, 75),
-('AirPods Pro Gen 2', 'Electronics', 249.00, 110),
-('Samsung 32" 4K Monitor', 'Electronics', 399.99, 45),
-('Bookshelf 5-Tier', 'Furniture', 120.00, 35),
-('Pilot G2 Pens 12-Pack', 'Stationery', 12.50, 400),
-('Leather Messenger Bag', 'Accessories', 180.00, 65),
-('Cashmere Scarf', 'Clothing', 95.00, 90);
-
--- 20 employees
-INSERT INTO employees (name, department, salary, hire_date) VALUES
-('Alan Turing', 'Engineering', 145000, '2019-02-15 09:00:00'),
-('Grace Hopper', 'Engineering', 150000, '2019-06-22 09:00:00'),
-('Margaret Hamilton', 'Engineering', 135000, '2020-03-10 09:00:00'),
-('Katherine Johnson', 'Data Science', 130000, '2021-08-05 09:00:00'),
-('Ada Lovelace', 'Engineering', 140000, '2020-01-11 09:00:00'),
-('Tim Berners-Lee', 'Engineering', 125000, '2022-11-20 09:00:00'),
-('Steve Jobs', 'Marketing', 135000, '2019-10-01 09:00:00'),
-('Philip Kotler', 'Marketing', 115000, '2021-04-18 09:00:00'),
-('Dale Carnegie', 'Sales', 95000, '2022-02-01 09:00:00'),
-('Mary Kay Ash', 'Sales', 105000, '2020-07-29 09:00:00'),
-('Erica Greene', 'HR', 85000, '2023-01-15 09:00:00'),
-('Laszlo Bock', 'HR', 110000, '2019-05-11 09:00:00'),
-('Sheryl Sandberg', 'Management', 150000, '2019-08-08 09:00:00'),
-('Indra Nooyi', 'Management', 145000, '2020-09-02 09:00:00'),
-('Warren Buffett', 'Finance', 140000, '2019-01-10 09:00:00'),
-('Janet Yellen', 'Finance', 125000, '2021-12-01 09:00:00'),
-('Guido van Rossum', 'Engineering', 130000, '2023-05-20 09:00:00'),
-('Brendan Eich', 'Engineering', 128000, '2024-02-14 09:00:00'),
-('Elon Musk', 'Marketing', 120000, '2024-08-01 09:00:00'),
-('Sam Altman', 'Management', 140000, '2025-01-05 09:00:00');
-
--- 40 orders
-INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES
-(1, 1, 1, 1999.99, '2025-10-05 10:30:00', 'delivered'),
-(2, 3, 2, 696.00, '2025-10-12 14:15:00', 'delivered'),
-(3, 8, 1, 99.99, '2025-10-18 09:45:00', 'completed'),
-(4, 11, 3, 45.00, '2025-10-25 11:20:00', 'delivered'),
-(5, 5, 2, 900.00, '2025-11-01 16:00:00', 'completed'),
-(6, 15, 1, 249.00, '2025-11-08 13:10:00', 'shipped'),
-(7, 20, 2, 190.00, '2025-11-15 10:05:00', 'delivered'),
-(8, 2, 1, 1499.99, '2025-11-20 18:30:00', 'cancelled'),
-(9, 6, 5, 99.95, '2025-11-28 09:12:00', 'completed'),
-(10, 14, 1, 120.00, '2025-12-05 15:45:00', 'delivered'),
-(11, 9, 2, 110.00, '2025-12-10 11:15:00', 'shipped'),
-(12, 12, 1, 85.00, '2025-12-18 14:50:00', 'delivered'),
-(13, 17, 3, 360.00, '2025-12-24 10:25:00', 'completed'),
-(14, 19, 1, 180.00, '2025-12-30 08:40:00', 'processing'),
-(15, 4, 1, 299.50, '2026-01-05 16:20:00', 'delivered'),
-(16, 7, 4, 180.00, '2026-01-12 12:35:00', 'completed'),
-(17, 10, 1, 110.00, '2026-01-18 19:10:00', 'shipped'),
-(18, 13, 2, 300.00, '2026-01-25 14:05:00', 'cancelled'),
-(19, 16, 1, 399.99, '2026-02-02 09:55:00', 'delivered'),
-(20, 18, 5, 62.50, '2026-02-08 11:40:00', 'completed'),
-(21, 1, 1, 1999.99, '2026-02-15 15:15:00', 'processing'),
-(22, 5, 1, 450.00, '2026-02-22 10:50:00', 'delivered'),
-(23, 8, 2, 199.98, '2026-02-28 16:30:00', 'shipped'),
-(24, 15, 3, 747.00, '2026-03-05 08:20:00', 'completed'),
-(25, 3, 1, 348.00, '2026-03-10 13:45:00', 'delivered'),
-(1, 12, 2, 170.00, '2026-03-15 17:00:00', 'pending'),
-(2, 6, 4, 79.96, '2026-03-20 09:25:00', 'processing'),
-(3, 19, 1, 180.00, '2026-03-25 14:10:00', 'shipped'),
-(4, 9, 3, 165.00, '2026-03-28 11:55:00', 'completed'),
-(5, 14, 1, 120.00, '2026-04-01 10:30:00', 'delivered'),
-(6, 2, 1, 1499.99, '2026-04-03 15:20:00', 'pending'),
-(7, 10, 2, 220.00, '2026-04-04 08:45:00', 'processing'),
-(8, 17, 1, 120.00, '2026-04-05 16:15:00', 'shipped'),
-(9, 4, 1, 299.50, '2026-04-06 12:40:00', 'pending'),
-(10, 11, 5, 75.00, '2026-04-07 09:50:00', 'processing'),
-(11, 7, 2, 90.00, '2026-04-08 14:05:00', 'pending'),
-(12, 16, 1, 399.99, '2026-04-09 10:15:00', 'pending'),
-(13, 20, 3, 285.00, '2026-04-09 16:30:00', 'processing'),
-(14, 18, 2, 25.00, '2026-04-10 08:20:00', 'pending'),
-(15, 13, 1, 150.00, '2026-04-10 11:45:00', 'pending');
+-- Orders
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (16, 3, 2, 134.46, '2025-09-14 14:30:00', 'shipped');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (4, 5, 4, 3087.76, '2025-06-16 14:30:00', 'completed');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (46, 23, 5, 3047.85, '2026-11-21 14:30:00', 'pending');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (47, 25, 2, 2757.82, '2026-02-28 14:30:00', 'cancelled');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (34, 16, 1, 2301.52, '2025-10-24 14:30:00', 'pending');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (28, 24, 1, 25.34, '2025-05-14 14:30:00', 'pending');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (7, 1, 5, 11586.8, '2026-06-07 14:30:00', 'shipped');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (37, 17, 1, 1439.76, '2026-08-12 14:30:00', 'shipped');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (22, 16, 3, 6904.56, '2025-02-21 14:30:00', 'completed');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (7, 6, 2, 4942.6, '2026-12-06 14:30:00', 'cancelled');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (1, 9, 5, 703.3, '2026-12-02 14:30:00', 'pending');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (15, 8, 1, 2215.4, '2026-10-01 14:30:00', 'completed');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (13, 27, 1, 1570.76, '2025-03-20 14:30:00', 'shipped');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (13, 24, 5, 126.7, '2026-11-05 14:30:00', 'shipped');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (7, 26, 4, 8544.28, '2026-09-14 14:30:00', 'delivered');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (6, 11, 3, 188.94, '2025-05-07 14:30:00', 'completed');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (38, 22, 5, 3611.7, '2025-05-10 14:30:00', 'delivered');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (36, 13, 4, 1539.24, '2026-11-25 14:30:00', 'delivered');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (5, 1, 3, 6952.08, '2026-01-04 14:30:00', 'cancelled');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (15, 3, 4, 268.92, '2025-09-13 14:30:00', 'shipped');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (17, 18, 3, 6753.96, '2025-07-07 14:30:00', 'completed');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (22, 16, 2, 4603.04, '2025-02-26 14:30:00', 'completed');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (35, 9, 2, 281.32, '2026-10-10 14:30:00', 'completed');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (44, 1, 1, 2317.36, '2025-05-01 14:30:00', 'cancelled');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (20, 10, 1, 2281.17, '2026-01-28 14:30:00', 'delivered');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (47, 22, 4, 2889.36, '2025-06-17 14:30:00', 'completed');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (10, 11, 1, 62.98, '2025-06-07 14:30:00', 'shipped');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (28, 12, 3, 6830.01, '2025-03-12 14:30:00', 'delivered');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (15, 17, 4, 5759.04, '2026-11-16 14:30:00', 'cancelled');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (26, 28, 1, 224.72, '2026-12-27 14:30:00', 'shipped');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (15, 12, 2, 4553.34, '2025-01-25 14:30:00', 'shipped');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (8, 5, 1, 771.94, '2025-11-03 14:30:00', 'delivered');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (45, 15, 3, 1708.41, '2025-06-15 14:30:00', 'delivered');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (4, 28, 2, 449.44, '2026-06-04 14:30:00', 'delivered');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (30, 3, 1, 67.23, '2025-08-07 14:30:00', 'shipped');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (18, 7, 4, 9330.72, '2025-03-11 14:30:00', 'delivered');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (50, 1, 3, 6952.08, '2025-03-12 14:30:00', 'delivered');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (31, 9, 3, 421.98, '2026-08-26 14:30:00', 'pending');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (44, 2, 4, 7879.2, '2026-09-15 14:30:00', 'shipped');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (2, 21, 3, 7227.03, '2026-10-21 14:30:00', 'pending');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (32, 9, 1, 140.66, '2025-04-03 14:30:00', 'completed');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (24, 2, 1, 1969.8, '2026-07-01 14:30:00', 'pending');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (42, 13, 4, 1539.24, '2026-12-27 14:30:00', 'pending');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (19, 3, 1, 67.23, '2025-01-15 14:30:00', 'shipped');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (34, 12, 5, 11383.35, '2025-05-24 14:30:00', 'pending');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (46, 25, 1, 1378.91, '2025-05-10 14:30:00', 'pending');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (25, 7, 1, 2332.68, '2025-05-05 14:30:00', 'pending');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (36, 6, 3, 7413.9, '2026-01-10 14:30:00', 'pending');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (46, 30, 1, 1963.12, '2025-11-07 14:30:00', 'completed');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (31, 29, 4, 6848.36, '2025-01-21 14:30:00', 'completed');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (1, 5, 4, 3087.76, '2026-07-04 14:30:00', 'cancelled');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (24, 24, 2, 50.68, '2025-03-17 14:30:00', 'shipped');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (40, 6, 1, 2471.3, '2025-09-17 14:30:00', 'delivered');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (35, 29, 1, 1712.09, '2026-11-03 14:30:00', 'completed');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (1, 10, 5, 11405.85, '2025-05-14 14:30:00', 'pending');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (14, 29, 1, 1712.09, '2026-11-04 14:30:00', 'pending');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (9, 28, 3, 674.16, '2026-08-22 14:30:00', 'pending');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (11, 27, 4, 6283.04, '2025-03-16 14:30:00', 'shipped');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (18, 14, 3, 3408.0, '2025-11-28 14:30:00', 'cancelled');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (35, 15, 5, 2847.35, '2026-08-02 14:30:00', 'delivered');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (19, 3, 3, 201.69, '2026-09-24 14:30:00', 'completed');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (24, 26, 4, 8544.28, '2025-11-28 14:30:00', 'pending');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (45, 16, 5, 11507.6, '2025-10-14 14:30:00', 'cancelled');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (39, 6, 3, 7413.9, '2026-10-20 14:30:00', 'delivered');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (37, 23, 3, 1828.71, '2026-04-13 14:30:00', 'completed');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (11, 15, 1, 569.47, '2026-05-06 14:30:00', 'pending');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (44, 2, 4, 7879.2, '2025-11-18 14:30:00', 'pending');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (4, 25, 4, 5515.64, '2026-11-21 14:30:00', 'completed');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (3, 1, 1, 2317.36, '2025-05-05 14:30:00', 'delivered');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (23, 7, 5, 11663.4, '2026-07-06 14:30:00', 'pending');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (46, 1, 4, 9269.44, '2025-10-11 14:30:00', 'cancelled');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (40, 25, 5, 6894.55, '2025-07-05 14:30:00', 'shipped');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (26, 24, 1, 25.34, '2026-09-14 14:30:00', 'pending');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (19, 2, 5, 9849.0, '2026-05-20 14:30:00', 'delivered');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (7, 25, 4, 5515.64, '2026-10-08 14:30:00', 'completed');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (26, 3, 3, 201.69, '2026-09-26 14:30:00', 'delivered');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (50, 1, 5, 11586.8, '2026-04-08 14:30:00', 'delivered');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (19, 6, 3, 7413.9, '2025-01-04 14:30:00', 'cancelled');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (34, 13, 5, 1924.05, '2026-02-16 14:30:00', 'cancelled');
+INSERT INTO orders (customer_id, product_id, quantity, total_amount, order_date, status) VALUES (35, 17, 4, 5759.04, '2026-08-23 14:30:00', 'shipped');

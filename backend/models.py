@@ -9,6 +9,7 @@ class Customer(Base):
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String, index=True)
     email = Column(String, unique=True, index=True)
+    city = Column(String)
     country = Column(String)
     
     orders = relationship("Order", back_populates="customer")

@@ -6,6 +6,7 @@ import ResultsTable from './components/ResultsTable';
 import ChartVisualizer from './components/ChartVisualizer';
 import QueryHistory from './components/QueryHistory';
 import ErrorBanner from './components/ErrorBanner';
+import SQLChatbot from './components/SQLChatbot';
 import { runQuery, fetchSchema } from './api/queryApi';
 
 function App() {
@@ -163,6 +164,7 @@ function App() {
           </a>
         </div>
       </main>
+      <SQLChatbot />
     </div>
   );
 }
